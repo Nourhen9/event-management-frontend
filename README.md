@@ -2,7 +2,11 @@
 
 ## À propos du projet
 
-J'ai développé cette application web pour gérer des événements (culturels, sportifs, professionnels, etc.). C'est mon projet academique réalisé avec Angular 21.
+Nous avons développé cette application web pour gérer des événements (culturels, sportifs, professionnels, etc.). C'est notre projet academique réalisé avec Angular 21.
+
+**Réalisé par :**
+- Nourhen
+- Kawthar Ghorbel
 
 L'application permet de :
 - Créer et gérer des événements
@@ -10,7 +14,7 @@ L'application permet de :
 - Recevoir des notifications
 - Gérer différents types d'utilisateurs (participants et organisateurs)
 
-## Ce que j'ai implémenté
+## Ce que nous avons implémenté
 
 ### Authentification
 - Système de connexion avec JWT

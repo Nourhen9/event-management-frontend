@@ -1,0 +1,26 @@
+<div class="bg-blue-600 text-white px-4 py-3 shadow">Mes Inscriptions</div>
+
+<div class="p-4 sm:p-6 max-w-5xl mx-auto" *ngIf="!isLoading; else loadingTemplate">
+  <div *ngIf="evenements.length === 0" class="text-gray-600">
+    Vous n'êtes inscrit à aucun événement.
+  </div>
+
+  <div *ngIf="evenements.length > 0" class="space-y-3">
+    <div
+      *ngFor="let event of evenements"
+      class="bg-white border border-gray-200 rounded-lg shadow-sm p-4 space-y-1"
+    >
+      <div class="text-lg font-semibold text-gray-900">{{ event.titre }}</div>
+      <div class="text-sm text-gray-600">
+        {{ event.lieu }} • {{ event.dateDebut | date:'dd/MM/yyyy à HH:mm' }}
+      </div>
+      <button (click)="cancelInscription(event.id!)" class="px-3 py-1 text-sm text-red-600 border border-red-600 rounded-md hover:bg-red-50">Annuler l'inscription</button>
+    </div>
+  </div>
+</div>
+
+<ng-template #loadingTemplate>
+  <div class="flex items-center justify-center py-10">
+    <div class="h-10 w-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+  </div>
+</ng-template>

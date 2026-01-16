@@ -1,0 +1,83 @@
+<div>
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-5xl font-bold mb-2">🔔 Notifications</h1>
+      <p class="text-blue-100 text-lg">Vos dernières notifications</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="flex-1 py-12 bg-gray-50" *ngIf="!isLoading; else loadingTemplate">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Error Message -->
+      <div *ngIf="error" class="bg-red-50 border border-red-200 rounded-lg p-6 mb-8">
+        <p class="text-red-700 font-medium mb-4">{{ error }}</p>
+      </div>
+
+      <!-- Notification Actions -->
+      <!-- Notification Actions -->
+      <div *ngIf="notifications.length > 0" class="flex justify-end mb-4">
+        <!-- Removed "Mark all as read" button as functionality is not implemented in service -->
+      </div>
+
+      <!-- Notifications List -->
+      <div *ngIf="notifications.length > 0" class="space-y-6">
+        <div *ngIf="organiserNotifications.length > 0" class="space-y-4">
+          <h2 class="text-xl font-semibold">Notifications organisateur</h2>
+          <div *ngFor="let notification of organiserNotifications" class="bg-white rounded-lg shadow overflow-hidden"
+               [ngClass]="{'border-l-4 border-blue-500': !notification.readStatus}">
+            <div class="p-6 flex justify-between items-center">
+              <div>
+                <h3 class="text-lg font-bold text-gray-900">{{ notification.message }}</h3>
+                <p class="text-gray-600 text-sm">{{ notification.timestamp | date:'dd/MM/yyyy HH:mm' }}</p>
+              </div>
+              <div class="flex gap-2">
+                <button *ngIf="!notification.readStatus" (click)="markAsRead(notification.id)" class="text-blue-600 hover:text-blue-900">
+                  Marquer comme lu
+                </button>
+                <button (click)="deleteNotification(notification.id)" class="text-red-600 hover:text-red-900">
+                  Supprimer
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="participantNotifications.length > 0" class="space-y-4">
+          <h2 class="text-xl font-semibold">Notifications participant</h2>
+          <div *ngFor="let notification of participantNotifications" class="bg-white rounded-lg shadow overflow-hidden"
+               [ngClass]="{'border-l-4 border-blue-500': !notification.readStatus}">
+            <div class="p-6 flex justify-between items-center">
+              <div>
+                <h3 class="text-lg font-bold text-gray-900">{{ notification.message }}</h3>
+                <p class="text-gray-600 text-sm">{{ notification.timestamp | date:'dd/MM/yyyy HH:mm' }}</p>
+              </div>
+              <div class="flex gap-2">
+                <button *ngIf="!notification.readStatus" (click)="markAsRead(notification.id)" class="text-blue-600 hover:text-blue-900">
+                  Marquer comme lu
+                </button>
+                <button (click)="deleteNotification(notification.id)" class="text-red-600 hover:text-red-900">
+                  Supprimer
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="notifications.length === 0" class="text-center py-16">
+        <div class="text-6xl mb-4">📭</div>
+        <h3 class="text-3xl font-bold text-gray-900 mb-2">Aucune notification</h3>
+        <p class="text-gray-600 text-lg">Vous n'avez aucune nouvelle notification pour le moment.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loadingTemplate>
+  <div class="flex items-center justify-center py-20">
+    <div class="h-12 w-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+  </div>
+</ng-template>

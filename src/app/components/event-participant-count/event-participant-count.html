@@ -1,0 +1,16 @@
+<div *ngIf="!isLoading; else loadingTemplate">
+  <div *ngIf="participantCount !== null" class="flex items-center gap-2 text-gray-700 font-medium">
+    <span>👥</span>
+    <span>{{ participantCount }} participants</span>
+  </div>
+
+  <div *ngIf="error" class="text-red-600 text-sm">
+    {{ error }}
+  </div>
+</div>
+
+<ng-template #loadingTemplate>
+  <div class="flex items-center justify-center">
+    <div class="h-4 w-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+  </div>
+</ng-template>

@@ -1,0 +1,43 @@
+<div>
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-5xl font-bold mb-2">👥 Détails du Participant</h1>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="flex-1 py-12 bg-gray-50" *ngIf="!isLoading; else loadingTemplate">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Error Message -->
+      <div *ngIf="error" class="bg-red-50 border border-red-200 rounded-lg p-6 mb-8">
+        <p class="text-red-700 font-medium mb-4">{{ error }}</p>
+      </div>
+
+      <!-- Participant Details -->
+      <div *ngIf="participant" class="bg-white rounded-lg shadow overflow-hidden">
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-gray-900 mb-4">{{ participant.prenom }} {{ participant.nom }}</h3>
+          <div class="space-y-2 mb-4">
+            <div class="flex items-center gap-2 text-gray-600">
+              <span>📧</span>
+              <span>{{ participant.email }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="!participant && !error" class="text-center py-16">
+        <div class="text-6xl mb-4">📭</div>
+        <h3 class="text-3xl font-bold text-gray-900 mb-2">Participant non trouvé</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loadingTemplate>
+  <div class="flex items-center justify-center py-20">
+    <div class="h-12 w-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+  </div>
+</ng-template>

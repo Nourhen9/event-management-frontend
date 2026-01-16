@@ -1,0 +1,24 @@
+.container {
+  padding: 20px;
+}
+
+.new-event-btn {
+  margin-bottom: 24px;
+}
+
+.event-card {
+  margin-bottom: 20px;
+}
+
+.no-events {
+  text-align: center;
+  color: #666;
+  padding: 20px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}

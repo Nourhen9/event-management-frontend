@@ -1,59 +1,117 @@
-# FrontApp
+# FrontApp - Gestion d'Événements
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
+## À propos du projet
 
-## Development server
+J'ai développé cette application web pour gérer des événements (culturels, sportifs, professionnels, etc.). C'est mon projet academique réalisé avec Angular 21.
 
-To start a local development server, run:
+L'application permet de :
+- Créer et gérer des événements
+- S'inscrire aux événements disponibles
+- Recevoir des notifications
+- Gérer différents types d'utilisateurs (participants et organisateurs)
 
+## Ce que j'ai implémenté
+
+### Authentification
+- Système de connexion avec JWT
+- Deux types de comptes : Participant et Organisateur
+- Protection des pages selon le rôle de l'utilisateur
+
+### Gestion des événements
+- Création, modification et suppression d'événements (pour les organisateurs)
+- Recherche et filtrage des événements
+- Système d'inscription avec limite de places
+- Désinscription possible
+
+### Notifications
+- Système de notifications en temps réel (polling HTTP toutes les 30 secondes)
+- Compteur de notifications non lues
+- Marquage des notifications comme lues
+
+### Interface utilisateur
+- Design responsive avec Tailwind CSS
+- Navigation simple et intuitive
+- Formulaires avec validation
+
+## Technologies utilisées
+
+- **Angular 21** - Framework principal
+- **TypeScript** - Langage de programmation
+- **Tailwind CSS** - Styling et design
+- **Angular Material** - Composants UI (notifications)
+- **RxJS** - Programmation réactive pour les notifications
+- **Vitest** - Tests unitaires
+
+## Installation
+
+### Prérequis
+- Node.js (version 18 minimum)
+- npm
+
+### Étapes d'installation
+
+1. Cloner le projet :
 ```bash
-ng serve
+git clone https://github.com/VOTRE_USERNAME/FrontApp.git
+cd FrontApp
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+2. Installer les dépendances :
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+3. Configurer l'URL du backend :
+   
+   Modifier le fichier `src/environments/environment.ts` :
+   ```typescript
+   export const environment = {
+     production: false,
+     apiUrl: 'http://localhost:8080' // URL de votre API
+   };
+   ```
 
+4. Lancer l'application :
 ```bash
-ng generate --help
+npm start
 ```
 
-## Building
+L'application sera disponible sur `http://localhost:4200`
 
-To build the project run:
+## Structure du projet
 
-```bash
-ng build
+```
+src/app/
+├── components/          # Tous les composants de l'application
+│   ├── home/           # Page d'accueil avec liste des événements
+│   ├── login/          # Page de connexion
+│   ├── register-*/     # Pages d'inscription
+│   ├── event-*/        # Composants de gestion des événements
+│   ├── participant-*/  # Gestion des participants (CRUD)
+│   └── notification-*/ # Système de notifications
+├── services/           # Services pour communiquer avec l'API
+├── guards/             # Protection des routes (auth + rôles)
+├── models/             # Interfaces TypeScript
+└── interceptors/       # Ajout automatique du token JWT
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Fonctionnalités principales
 
-## Running unit tests
+### Pour tous les visiteurs
+- Voir la liste des événements
+- Rechercher des événements
+- Voir les détails d'un événement
+- S'inscrire comme participant ou organisateur
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Pour les participants
+- S'inscrire à un événement
+- Voir ses inscriptions
+- Se désinscrire d'un événement
+- Recevoir des notifications
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Pour les organisateurs
+- Tout ce que peut faire un participant +
+- Créer un événement
+- Modifier/supprimer ses propres événements
+- Voir la liste des participants à ses événements
+- Retirer un participant d'un événement

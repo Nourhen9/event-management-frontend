@@ -1,0 +1,99 @@
+<div class="bg-blue-600 text-white px-4 py-3 shadow flex justify-between items-center">
+  <div class="text-lg font-semibold">Mes Événements</div>
+  <button (click)="showCreateEventForm = true" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white text-blue-600 font-medium hover:bg-blue-100">
+    <span class="text-lg leading-none">+</span> Nouvel événement
+  </button>
+</div>
+
+<div class="p-4 sm:p-6 max-w-5xl mx-auto" *ngIf="!isLoading; else loadingTemplate">
+
+  <!-- Create Event Modal -->
+  <div *ngIf="showCreateEventForm" class="fixed inset-0 bg-black bg-opacity-50 z-40 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl p-8 w-full max-w-2xl">
+      <h2 class="text-2xl font-bold mb-6">Créer un nouvel événement</h2>
+      <div class="space-y-4">
+        <input 
+          [(ngModel)]="newEvent.titre" 
+          placeholder="Titre" 
+          class="w-full px-4 py-2 border rounded-lg"
+        />
+        <textarea 
+          [(ngModel)]="newEvent.description" 
+          placeholder="Description" 
+          class="w-full px-4 py-2 border rounded-lg"
+        ></textarea>
+        <input 
+          [(ngModel)]="newEvent.lieu" 
+          placeholder="Lieu" 
+          class="w-full px-4 py-2 border rounded-lg"
+        />
+        <input 
+          [(ngModel)]="newEvent.dateDebut" 
+          type="datetime-local" 
+          class="w-full px-4 py-2 border rounded-lg"
+        />
+        <input
+          [(ngModel)]="newEvent.dateFin"
+          type="datetime-local"
+          class="w-full px-4 py-2 border rounded-lg"
+        />
+        <input 
+          [(ngModel)]="newEvent.capaciteMax" 
+          type="number" 
+          placeholder="Nombre de places" 
+          class="w-full px-4 py-2 border rounded-lg"
+        />
+        <div class="flex gap-4">
+          <button 
+            (click)="createEvent()" 
+            class="flex-1 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+            Créer
+          </button>
+          <button 
+            (click)="showCreateEventForm = false; resetForm()" 
+            class="flex-1 px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+            Annuler
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="events.length === 0" class="text-gray-600 text-center py-8">
+    <p class="mb-4">Vous n'avez pas encore créé d'événements.</p>
+    <button (click)="showCreateEventForm = true" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-blue-600 text-white font-medium hover:bg-blue-700">
+      <span class="text-lg leading-none">+</span> Créer mon premier événement
+    </button>
+  </div>
+
+  <div class="grid gap-4">
+    <div
+      *ngFor="let event of events"
+      class="bg-white border border-gray-200 rounded-lg shadow-sm p-4 space-y-2"
+    >
+      <div class="text-lg font-semibold text-gray-900">{{ event.titre }}</div>
+      <div class="text-sm text-gray-600">
+        {{ event.lieu }} • {{ event.dateDebut | date:'dd/MM/yyyy à HH:mm' }}
+      </div>
+      <div class="text-gray-700">{{ event.description }}</div>
+      <div class="text-sm text-gray-800 font-medium">
+        Places : {{ event.capaciteMax }}
+      </div>
+      <div class="flex flex-wrap gap-2 pt-2">
+        <button
+          type="button"
+          [routerLink]="['/events', event.id]"
+          class="px-3 py-2 rounded-md bg-blue-600 text-white text-sm font-medium hover:bg-blue-700"
+        >
+          Détails
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loadingTemplate>
+  <div class="flex items-center justify-center py-10">
+    <div class="h-10 w-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+  </div>
+</ng-template>

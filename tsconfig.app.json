@@ -4,11 +4,12 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./out-tsc/app",
+
     "types": []
   },
   "include": [
     "src/**/*.ts"
-  ],
+, "src/app/services/auth.service.spec.ts", "src/app/services/event.service.ts.spec"  ],
   "exclude": [
     "src/**/*.spec.ts"
   ]

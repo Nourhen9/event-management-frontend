@@ -1,0 +1,150 @@
+<!-- Navigation globale -->
+<nav class="sticky top-0 z-50 bg-gradient-to-r from-blue-900 to-blue-700 shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+    <!-- Logo & Brand -->
+    <div class="flex items-center gap-3 cursor-pointer" routerLink="/">
+      <span class="text-2xl">🎯</span>
+      <h1 class="text-white text-xl font-bold">EventHub Explorer</h1>
+    </div>
+    
+    <!-- Navigation Links -->
+    <ul class="hidden md:flex items-center gap-8">
+      <li>
+        <a routerLink="/" routerLinkActive="border-b-2 border-white" 
+          [routerLinkActiveOptions]="{exact: true}"
+          class="text-white hover:text-blue-200 transition py-2">
+          Accueil
+        </a>
+      </li>
+      <li>
+        <a routerLink="/events" routerLinkActive="border-b-2 border-white" 
+          class="text-white hover:text-blue-200 transition py-2">
+          Événements
+        </a>
+      </li>
+      <li *ngIf="isOrganizer()">
+        <a routerLink="/my-events" routerLinkActive="border-b-2 border-white"
+          class="text-white hover:text-blue-200 transition py-2">
+          Mes événements
+        </a>
+      </li>
+      <li *ngIf="isParticipant()">
+        <a routerLink="/my-inscriptions" routerLinkActive="border-b-2 border-white"
+          class="text-white hover:text-blue-200 transition py-2">
+          Mes Inscriptions
+        </a>
+      </li>
+      <li *ngIf="isLoggedIn" class="relative">
+        <a routerLink="/notifications" routerLinkActive="border-b-2 border-white"
+          class="text-white hover:text-blue-200 transition py-2 flex items-center">
+          🔔 Notifications
+          <span *ngIf="unreadNotificationsCount > 0" class="ml-2 px-2 py-1 text-xs font-bold text-red-800 bg-red-200 rounded-full">
+            {{ unreadNotificationsCount }}
+          </span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Auth Section -->
+    <div class="flex items-center gap-3">
+      <!-- Si NON connecté -->
+      <ng-container *ngIf="!isLoggedIn">
+        <button routerLink="/login" 
+          class="px-4 py-2 text-blue-700 bg-white rounded-lg hover:bg-gray-100 transition font-semibold">
+          Se connecter
+        </button>
+
+       <!-- Menu S'inscrire contrôlé par Angular -->
+  <div class="relative" #signupDropdownContainer (clickOutside)="closeSignupDropdown()">
+    <button 
+      (click)="toggleSignupDropdown()" 
+      class="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-500 transition font-semibold">
+      S'inscrire ▼
+    </button>
+
+    <!-- Menu déroulant -->
+    <div *ngIf="showSignupDropdown" 
+         class="absolute right-0 mt-2 w-48 bg-white shadow-lg rounded-lg border border-gray-200 z-[999]">
+      
+      <button routerLink="/register/participant"
+        (click)="closeSignupDropdown()"
+        class="w-full text-left px-4 py-3 text-gray-700 hover:bg-blue-50 border-b">
+        👤 Participant
+      </button>
+      
+      <button routerLink="/register/organisateur"
+        (click)="closeSignupDropdown()"
+        class="w-full text-left px-4 py-3 text-gray-700 hover:bg-green-50">
+        📊 Organisateur
+      </button>
+    </div>
+  </div>
+</ng-container>
+
+      <!-- Si connecté -->
+      <ng-container *ngIf="isLoggedIn">
+        <div class="relative" #dropdownContainer (clickOutside)="closeDropdown()">
+    <button 
+      (click)="toggleDropdown()" 
+      class="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-500 transition font-semibold">
+      <span>👤</span>
+      <span class="hidden sm:inline">{{ userEmail }}</span>
+      <span>▼</span>
+    </button>
+
+    <!-- Menu déroulant contrôlé par Angular -->
+         <div *ngIf="showDropdown" 
+     class="absolute right-0 mt-2 w-56 bg-white shadow-lg rounded-lg border border-gray-200 z-[999]">
+      
+      
+      <button 
+        (click)="logout(); closeDropdown()"
+        class="w-full text-left px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition font-medium cursor-pointer">
+        🚪 Déconnexion
+      </button>
+    </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</nav>
+
+<!-- Contenu principal (pages changent via router) -->
+<router-outlet></router-outlet>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-12 mt-20 border-t border-gray-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+    <div>
+      <h4 class="text-lg font-bold mb-4">EventHub Explorer</h4>
+      <p class="text-gray-400">La plateforme #1 pour vos événements</p>
+    </div>
+    <div>
+      <h4 class="text-lg font-bold mb-4">Liens</h4>
+      <ul class="space-y-2">
+        <li><a href="#" class="text-gray-400 hover:text-white transition">Accueil</a></li>
+        <li><a href="#" class="text-gray-400 hover:text-white transition">Événements</a></li>
+        <li><a href="#" class="text-gray-400 hover:text-white transition">Aide</a></li>
+
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-lg font-bold mb-4">Légal</h4>
+      <ul class="space-y-2">
+        <li><a href="#" class="text-gray-400 hover:text-white transition">Conditions d'utilisation</a></li>
+        <li><a href="#" class="text-gray-400 hover:text-white transition">Politique de confidentialité</a></li>
+        <li><a href="#" class="text-gray-400 hover:text-white transition">Mentions légales</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-lg font-bold mb-4">Contact</h4>
+      <ul class="space-y-2">
+        <li class="text-gray-400">Email: info@eventhub.fr</li>
+        <li class="text-gray-400">Tél: +33 1 23 45 67 89</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-gray-800 pt-8">
+    <p class="text-center text-gray-400">&copy; 2026 EventHub Explorer. Tous droits réservés.</p>
+  </div>
+</footer>

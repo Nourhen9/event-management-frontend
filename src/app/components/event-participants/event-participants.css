@@ -1,0 +1,36 @@
+.container {
+  padding: 20px;
+}
+
+.title {
+  margin-bottom: 20px;
+  color: #1976d2;
+}
+
+.participant-item {
+  padding: 16px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.username {
+  color: #666;
+  font-size: 0.9em;
+  margin-left: 8px;
+}
+
+.no-data {
+  text-align: center;
+  color: #666;
+  padding: 30px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}

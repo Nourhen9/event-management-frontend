@@ -1,0 +1,40 @@
+<div class="bg-white shadow-sm border-b px-4 py-3 flex items-center gap-3">
+  <button type="button" (click)="goBack()" class="p-2 rounded-full hover:bg-gray-100 text-gray-700">
+    ←
+  </button>
+  <h1 class="text-lg font-semibold text-gray-800">Participants à l'événement</h1>
+</div>
+
+<div class="p-4 sm:p-6 max-w-4xl mx-auto" *ngIf="!loading; else loadingTemplate">
+  <h2 class="text-xl font-semibold text-gray-900 mb-4">Liste des inscrits</h2>
+
+  <div *ngIf="participants.length === 0" class="text-gray-600">Aucun participant inscrit pour le moment.</div>
+
+  <div *ngIf="participants.length > 0" class="space-y-3">
+    <div
+      *ngFor="let participant of participants"
+      class="bg-white border border-gray-200 rounded-lg shadow-sm p-4 flex items-start justify-between gap-3"
+    >
+      <div class="space-y-1">
+        <div class="text-base font-semibold text-gray-900">
+          {{ participant.prenom }} {{ participant.nom }}
+          <span class="text-sm text-gray-500">(@{{ participant.username }})</span>
+        </div>
+        <div class="text-sm text-gray-700">{{ participant.email }}</div>
+      </div>
+      <button
+        type="button"
+        (click)="onRemoveParticipant(participant.id!)"
+        class="px-3 py-2 rounded-md bg-red-600 text-white text-sm font-medium hover:bg-red-700"
+      >
+        Supprimer
+      </button>
+    </div>
+  </div>
+</div>
+
+<ng-template #loadingTemplate>
+  <div class="flex items-center justify-center py-10">
+    <div class="h-10 w-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+  </div>
+</ng-template>

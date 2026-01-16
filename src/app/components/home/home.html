@@ -1,0 +1,110 @@
+<div class="min-h-screen bg-gradient-to-b from-white to-gray-50">
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-5xl font-bold mb-6">Découvrez les meilleurs événements</h1>
+      <p class="text-xl text-blue-100 mb-8">Conférences, concerts, formations et plus encore</p>
+    </div>
+  </section>
+
+  <!-- Search Section -->
+  <section class="bg-white border-b border-gray-200 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mx-auto">
+        <div class="relative">
+          <input
+            type="text"
+            [(ngModel)]="searchKeyword"
+            (input)="onSearch()"
+            placeholder="🔍 Rechercher par mot-clé (titre, lieu, description)..."
+            class="w-full px-6 py-4 rounded-full border-2 border-gray-300 focus:border-blue-500 focus:outline-none text-lg"
+          />
+          <div class="absolute right-6 top-1/2 transform -translate-y-1/2 text-gray-400">
+            <span class="text-sm">{{ events.length }} résultat(s)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events Grid -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <h2 class="text-3xl font-bold text-gray-900 mb-8">Événements disponibles</h2>
+    
+   <!-- Chargement -->
+    <div *ngIf="isLoading" class="text-center py-12">
+      <div class="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+      <p class="mt-4 text-gray-600">Chargement des événements...</p>
+    </div>
+<!-- Aucun événement -->
+    <div *ngIf="!isLoading && !errorMessage && events.length === 0" class="text-center py-12">
+      <p class="text-gray-600 text-lg">❌ Aucun événement trouvé</p>
+    </div>
+
+    <!-- Liste des événements -->
+    <div *ngIf="!isLoading && events.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div *ngFor="let event of events" class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200">
+        <div class="h-48 bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
+          <span class="text-6xl">📅</span>
+        </div>
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xl font-bold text-gray-900">{{ event.titre }}</h3>
+          </div>
+          
+          <div class="space-y-2 text-sm text-gray-600 mb-4">
+            <div class="flex items-center gap-2">
+              <span>📍</span>
+              <span>{{ event.lieu }}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span>📅</span>
+              <span>{{ event.dateDebut | date:'dd/MM/yyyy à HH:mm' }}</span>
+            </div>
+          </div>
+
+          <p class="text-gray-700 mb-4 line-clamp-3">{{ event.description }}</p>
+
+          <div class="mb-4">
+            <div class="flex justify-between text-sm text-gray-600 mb-2">
+              <span class="font-semibold">Capacité maximale</span>
+              <span class="font-bold">{{ event.capaciteMax }}</span>
+            </div>
+          </div>
+        
+          <div class="flex gap-2">
+            <ng-container *ngIf="isParticipant">
+              <button 
+                *ngIf="!isRegistered(event.id!)"
+                (click)="registerToEvent(event.id!)"
+                class="flex-1 px-4 py-2 bg-gradient-to-r from-blue-900 to-blue-700 text-white rounded-lg text-sm font-semibold hover:shadow-lg transition disabled:opacity-50 disabled:cursor-not-allowed">
+                S'inscrire
+              </button>
+              <button 
+                *ngIf="isRegistered(event.id!)"
+                class="flex-1 px-4 py-2 bg-gray-400 text-white rounded-lg text-sm font-semibold cursor-not-allowed"
+                disabled>
+                Inscrit
+              </button>
+            </ng-container>
+            <button 
+              [routerLink]="['/events', event.id]"
+              class="px-4 py-2 border-2 border-blue-700 text-blue-700 rounded-lg text-sm font-semibold hover:bg-blue-50 transition">
+              Détails
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!isLoading && events.length === 0" class="text-center py-16 bg-white rounded-lg shadow">
+      <div class="mb-6">
+        <span class="text-6xl">🔍</span>
+      </div>
+      <h3 class="text-2xl font-bold text-gray-900 mb-2">Aucun événement trouvé</h3>
+      <p class="text-gray-600">Essayez de modifier vos critères de recherche</p>
+    </div>
+  </section>
+
+  </div>
+

@@ -1,0 +1,10 @@
+.detail-container {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.not-found, .loading {
+  text-align: center;
+  padding: 40px;
+}

@@ -1,0 +1,26 @@
+.register-container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 30px;
+  border-radius: 12px;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 24px;
+  color: #1976d2;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.links {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.links a {
+  font-size: 14px;
+}
